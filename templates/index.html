@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de texto</title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+    {% if titulo_selecion %}
+    <div id="titulo_selecion">
+        <h1>Analizador de texto</h1>
+        <h2>Seleciona que deseas analizar</h2>
+        <form action="/opciones_a_analizar" method="POST">
+            <select name="opcion">
+                <option></option>
+                {% if opcion_elegida == "palabras" %}
+                <option value="palabras" selected>Palabras</option>
+                {% else %}
+                <option value="palabras">Palabras</option>
+                {% endif %}
+                {% if opcion_elegida == "caracteres" %}
+                <option value="caracteres" selected>Caracteres</option>
+                {% else %}
+                <option value="caracteres">Caracteres</option>
+                {% endif %}
+                {% if opcion_elegida == "vocales" %}
+                <option value="vocales" selected>Vocales</option>
+                {% else %}
+                <option value="vocales">Vocales</option>
+                {% endif %}
+            </select>
+            <button type="submit">Analizar</button>
+        </form>
+    </div>
+    {%endif%}
+    <br />
+
+    {% if caja_principal %}
+    <div id="caja_principal">
+        <form id="caja_analizar" action="/analizar" method="POST">
+            <input type="hidden" name="opcion_elegida" value="{{opcion_elegida}}">
+            <label for="texto">Ingrese el texto</label>
+            <textarea name="texto" id="texto" cols="30" rows="10"></textarea>
+            <button type="submit">Analizar</button>
+        </form>
+    </div>
+    {%endif%}
+    <br />
+    {% if resultado %}
+    <div id="resultado">
+        <h2>Resultado</h2>
+        {% if opcion_elegida == "palabras" %}
+        <p>Tienes {{resultado.palabras}} palabras</p>
+        {% elif opcion_elegida == "caracteres" %}
+        <p>Tienes {{resultado.caracteres}} caracteres</p>
+        {% elif opcion_elegida == "vocales" %}
+        <p>Tienes {{resultado.vocales}} vocales</p>
+        {% endif %}
+        <div id="boton_reinicio">
+            <form action="/reinicio" method="POST">
+                <button type="submit">Reiniciar</button>
+            </form>
+        </div>
+    </div>
+    {%endif%}
+</body>
+
+
+</html>
